@@ -25,6 +25,7 @@ import { disposeScene } from './resources';
 import { Walker, walkSpeed } from './walking';
 import { buildDragon } from '../world/dragon/dragon';
 import { buildStorm } from '../world/storm';
+import { buildLivingDetails } from '../world/livingDetails';
 
 export type Mode = 'overview' | 'walk';
 
@@ -143,6 +144,7 @@ export function createIsland(ui: Interface) {
   buildVegetation(world, collisions, clock, quality.light);
   const flyDragon = buildDragon(world, clock, destinations['pocket-orbit'].landmark);
   const storm = buildStorm(world, destinations['dream-ocean'].landmark);
+  const liven = buildLivingDetails(world, clock);
   bakeSolids(world);
 
   const walker = new Walker(collisions);
@@ -415,6 +417,7 @@ export function createIsland(ui: Interface) {
       (marker.material as MeshBasicMaterial).opacity = .9 * (1 - markerAge / .9);
     }
     flyDragon();
+    liven();
     updateOcean();
     // The storm gathers as the traveler walks toward the Dream Ocean gateway.
     const [gateX, gateZ] = destinations['dream-ocean'].landmark;

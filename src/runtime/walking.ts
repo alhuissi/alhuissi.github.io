@@ -97,6 +97,8 @@ export class Walker {
   private path: Point[] = [];
   /** A clicked destination runs at full speed; guided tours walk. */
   private brisk = false;
+  private goal: Point | null = null;
+  private replans = 0;
   private lastRange = Infinity;
   private obstruction = 0;
   private readonly desired = new Vector2();
@@ -127,6 +129,8 @@ export class Walker {
   guide(to: Point, brisk = false) {
     this.cancel();
     this.brisk = brisk;
+    this.goal = to;
+    this.replans = 0;
     const { x, z } = this.position;
     if (!this.falling) this.path = route(this.land, x, z, to);
     return this.walkingRoute;
@@ -149,7 +153,16 @@ export class Walker {
       } else {
         this.obstruction = distance + .005 < this.lastRange ? 0 : this.obstruction + dt;
         this.lastRange = distance;
-        if (this.obstruction > 1.35) this.cancel();
+        // Snagged on a corner: plan again from here before giving up.
+        if (this.obstruction > .45 && this.goal && this.replans < 3) {
+          this.replans++;
+          this.obstruction = 0;
+          this.lastRange = Infinity;
+          const fresh = route(this.land, this.position.x, this.position.z, this.goal);
+          if (fresh.length) this.path = fresh;
+        } else if (this.obstruction > 1.35) {
+          this.cancel();
+        }
       }
       this.desired.multiplyScalar(1 / Math.max(1, distance));
       if (!this.path.length) this.desired.set(0, 0);
