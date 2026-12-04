@@ -1,6 +1,6 @@
 import {
   ACESFilmicToneMapping, Box3, DirectionalLight, FogExp2, Group, HalfFloatType, HemisphereLight, Material, Mesh,
-  NoToneMapping, PCFShadowMap, Points, Raycaster, Scene, ShaderChunk, Sprite, Vector2, Vector3, WebGLRenderer,
+  AdditiveBlending, MeshBasicMaterial, NoToneMapping, PCFShadowMap, Points, Raycaster, RingGeometry, Scene, ShaderChunk, Sprite, Vector2, Vector3, WebGLRenderer,
   WebGLRenderTarget,
 } from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -146,6 +146,14 @@ export function createIsland(ui: Interface) {
   bakeSolids(world);
 
   const walker = new Walker(collisions);
+  // A ring that ripples out where a click sends the traveler.
+  const marker = new Mesh(new RingGeometry(.28, .4, 32), new MeshBasicMaterial({
+    color: '#ffd9a0', transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, toneMapped: false,
+  }));
+  marker.rotation.x = -Math.PI / 2;
+  marker.visible = false;
+  scene.add(marker);
+  let markerAge = 9;
   const rig = new IslandCamera(collisions);
   // Bloom lets lanterns, signage and the brightest stars glow; lighter devices render directly.
   let composer: EffectComposer | null = null;
@@ -231,6 +239,30 @@ export function createIsland(ui: Interface) {
     changeMode('walk', true);
   }
 
+  // The point of the island under the pointer, found by marching the camera ray over the terrain.
+  function groundAt(x: number, y: number) {
+    const rect = ui.canvas.getBoundingClientRect();
+    ndc.set((x - rect.left) / rect.width * 2 - 1, 1 - (y - rect.top) / rect.height * 2);
+    ray.setFromCamera(ndc, rig.camera);
+    let previous = 0;
+    for (let t = .5; t < 160; t += .35) {
+      ray.ray.at(t, ground);
+      if (shoreFraction(ground.x, ground.z) < 1 && ground.y <= heightAt(ground.x, ground.z)) {
+        let low = previous;
+        let high = t;
+        for (let i = 0; i < 12; i++) {
+          const middle = (low + high) / 2;
+          ray.ray.at(middle, ground);
+          if (shoreFraction(ground.x, ground.z) < 1 && ground.y <= heightAt(ground.x, ground.z)) high = middle;
+          else low = middle;
+        }
+        return ray.ray.at(high, ground);
+      }
+      previous = t;
+    }
+    return null;
+  }
+
   function landmarkAt(x: number, y: number) {
     const rect = ui.canvas.getBoundingClientRect();
     ndc.set((x - rect.left) / rect.width * 2 - 1, 1 - (y - rect.top) / rect.height * 2);
@@ -258,7 +290,20 @@ export function createIsland(ui: Interface) {
     hover: (x, y) => ui.canvas.toggleAttribute('data-inspectable', landmarkAt(x, y) !== null),
     pick: (x, y) => {
       const id = landmarkAt(x, y);
-      if (id) ui.inspect(id);
+      if (id) {
+        ui.inspect(id);
+        return;
+      }
+      // Anywhere else on the island: walk there.
+      const target = groundAt(x, y);
+      if (!target) return;
+      stopWalking();
+      changeMode('walk', true);
+      if (walker.guide([target.x, target.z], true)) {
+        marker.position.set(target.x, heightAt(target.x, target.z) + .06, target.z);
+        markerAge = 0;
+      }
+      invalidate();
     },
     look: (dx, dy) => {
       changeMode('walk', true);
@@ -363,6 +408,12 @@ export function createIsland(ui: Interface) {
     traveler.update(walker.position, walker.heading, dt, rig.camera,
       input.walkHeld || Boolean(route), walker.falling, snap);
     snap = false;
+    markerAge += dt;
+    marker.visible = markerAge < .9;
+    if (marker.visible) {
+      marker.scale.setScalar(1 + markerAge * 1.4);
+      (marker.material as MeshBasicMaterial).opacity = .9 * (1 - markerAge / .9);
+    }
     flyDragon();
     updateOcean();
     // The storm gathers as the traveler walks toward the Dream Ocean gateway.

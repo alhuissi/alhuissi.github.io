@@ -143,6 +143,7 @@ export function createTraveler(walkSpeed: number, invalidate: () => void) {
   root.add(shadow);
   const dust = footstepDust();
   const planeNormal = new Vector3(0, 0, 1);
+  const toEye = new Vector3();
   const groundNormal = new Vector3();
   const referenceScale = referenceWalkSpeed / walkSpeed;
   let direction = 4;
@@ -160,6 +161,18 @@ export function createTraveler(walkSpeed: number, invalidate: () => void) {
       const dx = position.x - root.position.x;
       const dz = position.z - root.position.z;
       root.position.copy(position);
+      // A flat sprite next to a wall would slice into it. Slide it toward the camera along the
+      // view ray (so it stays on the same pixels) and shrink it to match, so walls never cut it.
+      toEye.copy(camera.position).sub(position);
+      toEye.y -= .044;
+      const eyeDistance = toEye.length();
+      const pull = Math.min(.75, eyeDistance * .25);
+      toEye.multiplyScalar(pull / Math.max(eyeDistance, .001));
+      const shrink = (eyeDistance - pull) / Math.max(eyeDistance, .001);
+      for (const atlas of [walking.sprite, sprinting.sprite]) {
+        atlas.position.set(toEye.x, .044 + toEye.y, toEye.z);
+        atlas.scale.set(bodySize * shrink, bodySize * shrink, 1);
+      }
 
       const distance = initialized && !teleport && !falling ? Math.hypot(dx, dz) : 0;
       const speed = distance / dt;

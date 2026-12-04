@@ -427,7 +427,8 @@ export function guideLights(root: Group, rich: boolean, clock: WorldClock, colli
     groundPool(root, 0xffa04a, x, z, 3.4, .34);
     heads.push(new Vector3(x, y + top, z));
   }
-  for (const [x, z] of bank) collisions.add(x, z, .3, .3, heightAt(x, z), 1, 0);
+  // Every lamp post is solid, so Andi walks around them instead of through them.
+  for (const [x, z] of [...locations, ...bank]) collisions.add(x, z, .3, .3, heightAt(x, z), 1.1, 0);
   moths(root, heads, clock);
 
   // A handful of real lights so the landmarks cast coloured light on the meadow at night.
