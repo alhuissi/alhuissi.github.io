@@ -570,11 +570,10 @@ kbd {
   list-style: none;
 }
 .studio-work a {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .2rem 1rem;
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .8rem;
   padding: .8rem .95rem;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -585,8 +584,19 @@ kbd {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
+.studio-work .icon { width: 1.6rem; height: 1.6rem; color: var(--accent); }
+.studio-work a::after {
+  content: '';
+  width: .42rem;
+  height: .42rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  color: var(--accent);
+  transform: rotate(45deg);
+}
+.studio-work strong, .studio-work small { display: block; }
 .studio-work strong { font: 650 1.05rem/1.2 var(--display); letter-spacing: -.02em; }
-.studio-work span { color: var(--muted); font: 500 .7rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.studio-work small { margin-top: .2rem; color: var(--muted); font-size: .82rem; line-height: 1.4; }
 .studio-heading {
   margin: 2.2rem 0 0;
   padding-top: 1.4rem;
@@ -596,24 +606,6 @@ kbd {
   letter-spacing: .2em;
   text-transform: uppercase;
 }
-.entry.workshop > .founder-name {
-  margin: 0 0 .3rem;
-  color: var(--ink);
-  font: 650 1.35rem/1.2 var(--display);
-  letter-spacing: -.02em;
-}
-.about-portrait { margin: 1.15rem 0; }
-.about-portrait img {
-  aspect-ratio: 5 / 4;
-  object-fit: cover;
-  object-position: center 12%;
-}
-.about-projects a {
-  color: var(--ink);
-  text-decoration-color: var(--line);
-  text-underline-offset: .23em;
-}
-.about-projects a:hover { text-decoration-color: var(--accent); }
 .workshop .entry-links a {
   display: inline-flex;
   align-items: center;

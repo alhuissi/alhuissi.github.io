@@ -2,9 +2,9 @@
 
 ## Design
 
-The island is the homepage. The opening composition places the ringed planet above a terraced island, with Alfredo’s introduction alongside it. Close to ground level, lamplight and trails lead past conifers, reeds and rock outcrops to the workshop. The four surrounding landmarks each have a silhouette visible from several angles.
+The island is the homepage. The opening composition places the ringed planet above a terraced island, with the studio’s introduction alongside it. Close to ground level, lamplight and trails lead past conifers, reeds and rock outcrops to the workshop. The four surrounding landmarks each have a silhouette visible from several angles.
 
-- **Workshop.** An angular electronics and music lab anchors the central trail. Cyan edge lighting, exposed coolant tubes and a rotating roof gyroscope frame the warm control-room window. Alfredo’s teal mark forms the crystal suspended inside the gyroscope. About links to his projects, email, X and GitHub.
+- **Workshop.** An angular electronics and music lab anchors the central trail. Cyan edge lighting, exposed coolant tubes and a rotating roof gyroscope frame the warm control-room window. The studio’s teal mark forms the crystal suspended inside the gyroscope. About links to the studio’s projects, email, X and GitHub.
 - **Dream Ocean.** A weathered stone gateway, cool foliage and a waterfall connect the site to the game’s coastal imagery. The seven heroes appear in the rippling portal in two layers that shift with the viewer. The journal shows Andi lining up Tidal Collapse in Citryan.
 - **Pocket Orbit.** The game’s household shuttle sits on a marked launchpad with approach lights. The journal shows the shuttle approaching Arven from space and links to the browser demo and Steam.
 - **HanziZap.** The arcade uses a warm sign, ribbed roofs, lanterns and two cabinets. The journal shows Sprint and Daily Zap rounds side by side.
