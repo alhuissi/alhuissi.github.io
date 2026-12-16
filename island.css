@@ -260,6 +260,7 @@ a { color: inherit; }
 }
 .dream { --accent: #c6dcff; }
 .orbit { --accent: #f3c58e; }
+.pasture { --accent: #cfe6ab; }
 .arcade { --accent: #ffe187; }
 .workshop { --accent: #f1c7ba; }
 .observatory { --accent: #c5e4dc; }
@@ -508,6 +509,7 @@ kbd {
 .project-category .icon { width: 1.25rem; height: 1.25rem; color: var(--accent); }
 .project-select.dream { --mark-width: 11.8rem; --cover-position: 57%; }
 .project-select.orbit { --mark-width: 8.75rem; --cover-position: 69%; }
+.project-select.pasture { --mark-width: 7.25rem; }
 .project-select.arcade { --mark-width: 9.4rem; --cover-position: 70%; }
 
 .entry-wayfinding {
@@ -539,6 +541,7 @@ kbd {
 }
 .project-entry.dream { --title-width: 17rem; }
 .project-entry.orbit { --title-width: 12.75rem; }
+.project-entry.pasture { --title-width: 12rem; }
 .project-entry.arcade { --title-width: 13rem; }
 
 .entry-art { margin: 1.55rem 0 1.2rem; }

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0e21">
   <title>alhuissi studio</title>
-  <meta name="description" content="alhuissi is an independent studio building games, apps &amp; interactive worlds. Explore a playable island and the home of Dream Ocean, Pocket Orbit &amp; HanziZap.">
+  <meta name="description" content="alhuissi is an independent studio building games, apps &amp; interactive worlds. Explore the playable home of Dream Ocean, Pocket Orbit, Sheep Me, and HanziZap.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="alhuissi studio">
-  <meta property="og:description" content="Explore a playable island by alhuissi, the studio behind Dream Ocean, Pocket Orbit &amp; HanziZap.">
+  <meta property="og:description" content="Explore a playable island by alhuissi, the studio behind Dream Ocean, Pocket Orbit, Sheep Me, and HanziZap.">
   <meta property="og:url" content="https://alhuissi.com/">
   <meta property="og:site_name" content="alhuissi">
   <meta property="og:image" content="https://alhuissi.com/island-media/social-card.jpg">
@@ -67,6 +67,18 @@
         "author": { "@id": "https://alhuissi.com/#studio" }
       },
       {
+        "@type": "VideoGame",
+        "@id": "https://alhuissi.com/#sheep-me",
+        "name": "Sheep Me",
+        "description": "Solve sheep-herding puzzles and turn the flock’s wool into clothes for Grandma’s shop. Play on your own or in local co-op.",
+        "url": "https://alhuissi.com/#sheep-me",
+        "image": "https://alhuissi.com/island-media/sheep-me-coop.webp",
+        "genre": ["Puzzle", "Simulation"],
+        "gamePlatform": "Windows",
+        "sameAs": "https://store.steampowered.com/app/5764290/Sheep_Me/",
+        "author": { "@id": "https://alhuissi.com/#studio" }
+      },
+      {
         "@type": "MobileApplication",
         "name": "HanziZap",
         "description": "A Mandarin learning arcade with quick picture-matching rounds and everyday conversation practice.",
@@ -82,8 +94,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
-  <link rel="stylesheet" href="./island.css?v=0d8cc24be851">
-  <script type="module" src="./island-runtime/app.js?v=308fe5d491d3"></script>
+  <link rel="stylesheet" href="./island.css?v=523a412aa85d">
+  <script type="module" src="./island-runtime/app.js?v=b2096030b3cf"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -169,6 +181,10 @@
           <svg class="icon" aria-hidden="true"><use href="#icon-ship"/></svg><span>Pocket Orbit</span>
           <svg class="icon category" role="img" aria-label="Video game"><title>Video game</title><use href="#icon-game"/></svg>
         </a>
+        <a class="island-sign pasture" href="#sheep-me" data-place="sheep-me">
+          <span>Sheep Me</span>
+          <svg class="icon category" role="img" aria-label="Video game"><title>Video game</title><use href="#icon-game"/></svg>
+        </a>
         <a class="island-sign arcade" href="#hanzizap" data-place="hanzizap">
           <svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg><span>HanziZap</span>
           <svg class="icon category" role="img" aria-label="iOS app"><title>iOS app</title><use href="#icon-phone"/></svg>
@@ -231,6 +247,14 @@
               </a>
             </li>
             <li>
+              <a href="#sheep-me" class="project-select pasture">
+                <img class="project-cover" src="./island-media/sheep-me-hero.webp" width="1440" height="465" alt="" loading="lazy" decoding="async">
+                <img class="project-mark" src="./island-media/sheep-me-logo.webp" width="654" height="432" alt="Sheep Me" loading="lazy" decoding="async">
+                <span class="project-category"><svg class="icon" aria-hidden="true"><use href="#icon-game"/></svg>VIDEO GAME</span>
+                <small>Sheep-herding puzzles &amp; shopkeeping</small>
+              </a>
+            </li>
+            <li>
               <a href="#hanzizap" class="project-select arcade">
                 <img class="project-cover" src="./island-media/hanzizap.webp" width="640" height="791" alt="" loading="lazy" decoding="async">
                 <img class="project-mark" src="./island-media/hanzizap-logo.svg" width="290" height="69" alt="HanziZap" loading="lazy" decoding="async">
@@ -284,6 +308,26 @@
         <button class="walk-link" type="button" data-walk="pocket-orbit" hidden>Walk to the launchpad</button>
       </article>
 
+      <article class="entry project-entry pasture" id="sheep-me" aria-labelledby="sheep-me-title">
+        <a class="entry-close" href="#world" aria-label="Close Sheep Me"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></a>
+        <div class="entry-wayfinding">
+          <a href="#projects">All projects</a>
+          <p class="entry-location">The Pasture</p>
+        </div>
+        <h2 class="project-title" id="sheep-me-title">
+          <img src="./island-media/sheep-me-logo.webp" width="654" height="432" alt="Sheep Me">
+        </h2>
+        <figure class="entry-art">
+          <img src="./island-media/sheep-me-coop.webp" width="1280" height="720" alt="Two players guide sheep past arrows in the grass toward a gap between hay bales." loading="lazy" decoding="async">
+          <figcaption>Guiding the flock together</figcaption>
+        </figure>
+        <p>Play as Bramble the sheepdog and steer a stubborn flock through homemade machines. Turn their wool into clothes for Grandma’s shop, dress the window, and work the till on your own or with a friend in local co-op.</p>
+        <div class="entry-links">
+          <a class="primary-link" href="https://store.steampowered.com/app/5764290/Sheep_Me/">Wishlist on Steam</a>
+        </div>
+        <button class="walk-link" type="button" data-walk="sheep-me" hidden>Walk to the pasture</button>
+      </article>
+
       <article class="entry project-entry arcade" id="hanzizap" aria-labelledby="arcade-title">
         <a class="entry-close" href="#world" aria-label="Close HanziZap"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></a>
         <div class="entry-wayfinding">
@@ -324,6 +368,12 @@
             <a class="orbit" href="#pocket-orbit">
               <svg class="icon" aria-hidden="true"><use href="#icon-ship"/></svg>
               <span><strong>Pocket Orbit</strong><small>Space farming adventure · PC &amp; web</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="pasture" href="#sheep-me">
+              <svg class="icon" aria-hidden="true"><use href="#icon-game"/></svg>
+              <span><strong>Sheep Me</strong><small>Sheep-herding puzzles &amp; shopkeeping · Windows</small></span>
             </a>
           </li>
           <li>

@@ -1,6 +1,6 @@
 # alhuissi studio
 
-The playable home of alhuissi, an independent studio making games, apps, and interactive worlds. A floating island connects Dream Ocean, Pocket Orbit, HanziZap, and the studio’s workshop.
+The playable home of alhuissi, an independent studio making games, apps, and interactive worlds. A floating island connects Dream Ocean, Pocket Orbit, Sheep Me, HanziZap, and the studio’s workshop.
 
 ## Run locally
 

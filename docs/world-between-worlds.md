@@ -2,15 +2,16 @@
 
 ## Design
 
-The island is the homepage. The opening composition places the ringed planet above a terraced island, with the studio’s introduction alongside it. Close to ground level, lamplight and trails lead past conifers, reeds and rock outcrops to the workshop. The four surrounding landmarks each have a silhouette visible from several angles.
+The island is the homepage. The opening composition places the ringed planet above a terraced island, with the studio’s introduction alongside it. Close to ground level, lamplight and trails lead past conifers, reeds and rock outcrops to the workshop. The five surrounding landmarks each have a silhouette visible from several angles.
 
 - **Workshop.** An angular electronics and music lab anchors the central trail. Cyan edge lighting, exposed coolant tubes and a rotating roof gyroscope frame the warm control-room window. The studio’s teal mark forms the crystal suspended inside the gyroscope. About links to the studio’s projects, email, X and GitHub.
 - **Dream Ocean.** A weathered stone gateway, cool foliage and a waterfall connect the site to the game’s coastal imagery. The seven heroes appear in the rippling portal in two layers that shift with the viewer. The journal shows Andi lining up Tidal Collapse in Citryan.
 - **Pocket Orbit.** The game’s household shuttle sits on a marked launchpad with approach lights. The journal shows the shuttle approaching Arven from space and links to the browser demo and Steam.
+- **Sheep Me.** A fenced pasture with sheep and a wooden sign sits along the trail from arrival. The journal shows co-op flock herding and links to the Steam wishlist page.
 - **HanziZap.** The arcade uses a warm sign, ribbed roofs, lanterns and two cabinets. The journal shows Sprint and Daily Zap rounds side by side.
 - **Observatory.** A path climbs behind the workshop to a copper dome and telescope. The telescope points across the sky of the island.
 
-Work takes place outdoors in Phase 1. The Dream Ocean, Pocket Orbit and HanziZap signs use the official project logos. Selecting a sign opens the same entry as selecting its landmark. The island’s shoreline supports fall and recovery. Exploration uses walking, terrain grounding and camera orbit.
+Work takes place outdoors in Phase 1. Project signs use the official logos. Selecting a sign opens the same entry as selecting its landmark. The island’s shoreline supports fall and recovery. Exploration uses walking, terrain grounding and camera orbit.
 
 Andi from Dream Ocean is the playable character. He uses the game’s eight-direction walk and sprint art, with the same distance-driven stride and camera-relative facings. As in the game’s default controls, movement sprints unless the pace modifier is held. Assisted routes walk.
 
@@ -38,6 +39,7 @@ Reviewed the target repository and its earlier Three.js worlds, The Deval’s is
 | Dream Ocean reflections | Mirrored front-facing idle cells from the game at `c13fc0092`. Andi uses the south row of the exploration walk atlas. Chloe, Melissa, Gabriel, Gaspar, and Milo use the south walk row of their dressed LPC sheets. Sun uses the south row of `sun/actions/idle_8dir.webp`, scaled to the portal party. For the human sprites, see the [Universal LPC source and attribution notes](../island-media/andi/SOURCES.txt). |
 | Pocket Orbit media | The official `src/assets/brand/pocket-orbit-logo.webp` and gameplay capture `welcome/arven-orbit.webp` from the Pocket Orbit checkout. |
 | Pocket Orbit shuttle | The `title-ship` group rendered at `78dd5a87`, which uses the same `HouseholdCraft`, `CraftCanopy`, and flight deck as the player shuttle. The glTF export keeps the geometry, paint inputs, and landing gear, uses the island’s lighting for the pad, and compresses mesh data losslessly. |
+| Sheep Me media | Library logo and hero plus the English `01-blue` gameplay screenshot from the December 16, 2026 Steam media kit. |
 | HanziZap media | The original dark wordmark paths from `Artwork/AppStore/Marketing/source/en-US-search-results.svg`, and raw inner-display Sprint and Daily Zap captures from `Artwork/AppStore/Duo/raw/inner/en-US/` in the HanziZap checkout. The stills are cropped to the app content. |
 | Alhuissi mark | Traced from Alfredo’s supplied `logo-fondo-negro-1000.png` for the header, favicon, workshop sign and roof crystal. |
 | Workshop and island posters | WebP captures of the shipped island in Chrome with the interface hidden. The workshop’s geometry, sign and lighting are built in Three.js. |
@@ -64,7 +66,7 @@ Andi’s pass checked rendered atlas frames in Chrome for all eight facings, key
 
 ## Manual playtest checklist
 
-- [ ] Open the build from an ordinary static HTTP server. Check the opening composition and all three signs on a wide desktop and a portrait phone.
+- [ ] Open the build from an ordinary static HTTP server. Check the opening composition and all four project signs on a wide desktop and a portrait phone.
 - [ ] Choose **Explore the island** and start, stop, and turn with both WASD and the arrow keys. Hold **Shift** to switch to Andi’s walk, release it to sprint, and check that his feet stop when blocked by the workshop door. Drag to look in both directions.
 - [ ] Follow each trail. At a landmark, press **E** or select its prompt. Click the models and their signs from the island view.
 - [ ] View the Dream Ocean gateway straight on, then turn sideways to check the two reflection layers. Walk to Pocket Orbit and check the shuttle’s livery, canopy, and contact with the pad.
@@ -72,6 +74,6 @@ Andi’s pass checked rendered atlas frames in Chrome for all eight facings, key
 - [ ] Walk off the seaward edge from arrival and confirm the traveler returns. Press **R** and use **Island view**.
 - [ ] On a phone, steer with the thumbstick and hold **Walk** with the other thumb. Drag to look, tap the arcade sign, and inspect its entry. Check the HUD in portrait and landscape.
 - [ ] Use the **Projects** and **About** links, Tab through a journal entry, close with Escape, and use browser Back. Load a direct URL with `#dream-ocean` appended.
-- [ ] Follow the Dream Ocean website and Steam links, the Pocket Orbit browser demo and Steam links, and the HanziZap App Store link. Confirm X, GitHub, and the email link in About.
+- [ ] Follow the Dream Ocean website and Steam links, the Pocket Orbit browser demo and Steam links, the Sheep Me Steam wishlist link, and the HanziZap App Store link. Confirm X, GitHub, and the email link in About.
 - [ ] Repeat with reduced motion, then with WebGL unavailable. Disable JavaScript and browse via the static project directory.
 - [ ] Switch tabs and return. Check that movement keys clear and that the developer console stays clear of errors during navigation and resize.

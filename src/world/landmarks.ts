@@ -39,6 +39,52 @@ function beam(parent: Object3D, material: Material, start: Vector3, end: Vector3
   member.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), delta.normalize());
 }
 
+function sheepPasture(root: Group, collisions: Collisions) {
+  const pen = lodge(root, 'sheep-me', 0);
+  const [x, y, z] = pen.position;
+  const fleece = standard('#f0e0c2');
+  const tawnyFleece = standard('#c69b81');
+  const skin = standard('#4d3e47');
+  const hay = standard('#b99b5f');
+  const postPositions = [[-2.15, -1.6], [0, -1.6], [2.15, -1.6], [2.15, 1.6], [0, 1.6], [-2.15, 1.6]];
+  const posts = postPositions.map(([dx, dz]) => new Vector3(dx, heightAt(x + dx, z + dz) - y, dz));
+  for (const [i, post] of posts.entries()) {
+    const next = posts[(i + 1) % posts.length];
+    box(pen, shadowWood, .18, 1.08, .18, post.x, post.y + .48, post.z);
+    box(pen, timber, .24, .12, .24, post.x, post.y + 1.02, post.z);
+    for (const level of [.37, .79]) {
+      beam(pen, timber, new Vector3(post.x, post.y + level, post.z),
+        new Vector3(next.x, next.y + level, next.z), .13);
+    }
+  }
+  const lamp = posts[3];
+  box(pen, softGlass, .18, .24, .18, lamp.x, lamp.y + 1.19, lamp.z);
+  box(pen, brass, .28, .09, .28, lamp.x, lamp.y + 1.33, lamp.z);
+  collisions.add(x, z, 4.5, 3.4, y - .5, 1.9);
+
+  const baleY = heightAt(x - 1.5, z - .99) - y;
+  const bale = column(pen, hay, .33, .33, .57, -1.5, baleY + .31, -.99, 12);
+  bale.rotation.x = Math.PI / 2;
+
+  for (const [dx, dz, yaw, scale, coat] of [
+    [-.77, .04, .66, 1, fleece], [.85, -.6, -1.08, .94, tawnyFleece], [.95, .73, .09, .81, fleece],
+  ] as const) {
+    const sheep = new Group();
+    sheep.position.set(dx, heightAt(x + dx, z + dz) - y, dz);
+    sheep.rotation.y = yaw;
+    sheep.scale.setScalar(scale);
+    pen.add(sheep);
+    solid(sheep, new SphereGeometry(1, 12, 8), coat, 0, .61, -.1).scale.set(.45, .42, .64);
+    solid(sheep, new SphereGeometry(1, 10, 8), skin, 0, .71, .48).scale.set(.22, .22, .29);
+    solid(sheep, new DodecahedronGeometry(.23, 0), coat, 0, .88, .42).scale.set(1.15, .65, .98);
+    for (const side of [-1, 1]) {
+      solid(sheep, new SphereGeometry(1, 8, 6), skin, side * .23, .77, .48).scale.set(.15, .057, .075);
+      solid(sheep, new SphereGeometry(.038, 8, 6), lime, side * .123, .765, .72);
+      for (const legZ of [-.44, .23]) column(sheep, skin, .062, .071, .39, side * .23, .19, legZ, 6);
+    }
+  }
+}
+
 function archShape(half: number, height: number) {
   const spring = height - half;
   return new Shape()
@@ -312,6 +358,7 @@ export function buildLandmarks(root: Group, collisions: Collisions, clock: World
   const updateWorkshop = buildWorkshop(root, collisions, clock);
   dreamGateway(root, clock, collisions, onReady);
   launchpad(root, collisions, onReady);
+  sheepPasture(root, collisions);
   arcade(root, collisions);
   observatory(root, collisions);
   return updateWorkshop;
@@ -410,7 +457,7 @@ export function guideLights(root: Group, rich: boolean, clock: WorldClock, colli
   const glass = lanternMaterial(0xffc672, 2.4);
   const locations = [[2.9, 17.6], [.25, 14.7], [2.45, 10.7], [-1.4, 8.35], [-4.88, 5.6], [-8.52, 3.55],
     [-12.32, 2.31], [6.28, 5.4], [9.2, 2.73], [11.55, -.85], [7.3, 11.5], [10.1, 14.65], [-7.98, -.65],
-    [-8.35, -5.9], [-6.55, -9.09]];
+    [-8.35, -5.9], [-6.55, -9.09], [-1.85, 13.25]];
   const random = randomFrom(71893);
   const heads: Vector3[] = [];
   const bank = poolLanterns();
